@@ -30,7 +30,7 @@ function App() {
       companies: "Rivan IT Cebu & Mata Technologies, Inc.",
       extraInfo: "Lunch at Buffet 101 | Evening at Anjo World Theme Park with Snow World",
       journalText: "Day 2 was packed with learning and fun! After a heavy breakfast buffet at Bai Hotel, we visited Rivan IT Cebu along V. Rama Avenue. It was fascinating to see their setups and hear directly from the professionals about their day-to-day work. We then went to SM Seaside for an amazing lunch at Buffet 101 International Cuisine. In the afternoon, we headed to Mata Technologies, Inc. on General Maxilom Avenue for our third company visit, which gave us even more perspective on the tech industry. To cap off the night, we went to Anjo World Theme Park! Experiencing the Snow World was a first for many of us, and enjoying the unlimited rides was the perfect way to unwind.",
-      photos: ['/images/day2-rivan.jpg', '/images/day2-mata.jpg', '/images/day2-anjoworld.jpg']
+      photos: ['/images/day-reakfast.jpg','/images/day2-rivan.jpg', '/images/day2-lunch.jpg','/images/day2-lunch2.jpg','/images/day2-lunch3.jpg','/images/day2-lunch4.jpg','/images/day2-mata.jpg', '/images/day2-mata2.jpg','/images/day2-anjoworld.jpg','/images/day2-anjoworld2.jpg','/images/day2-anjoworld3.jpg','/images/day2-anjoworld4.jpg']
     },
     {
       id: "day3",
@@ -39,7 +39,7 @@ function App() {
       companies: "Sansan Global Development Center, Inc.",
       extraInfo: "Lunch at Vikings Luxury Buffet | Pagasa Visayas Planetarium | Departure to Davao",
       journalText: "For our final day, we checked out of Bai Hotel and visited Sansan Global Development Center in Lahug. This company visit was a great way to wrap up our corporate tours, as we saw how a global development center operates. Before heading to the airport, we indulged in a massive feast at Vikings Luxury Buffet at SM City Cebu—definitely the highlight of the day for the whole bus! We then visited the Pagasa Visayas Planetarium for a quick and educational stop before finally heading to Mactan Airport for our flight back to Davao. It was an unforgettable, tiring, but highly rewarding educational tour.",
-      photos: ['/images/day3-sansan.jpg', '/images/day3-vikings.jpg', '/images/day3-planetarium.jpg']
+      photos: ['/images/breakfast.jpg', '/images/breakfast2.jpg','/images/day3-sansan.jpg','/images/day3-sansan2.jpg','/images/day3-sansan3.jpg', '/images/day3-vikings1.jpg','/images/day3-vikings2.jpg','/images/day3-vikings3.jpg', '/images/day3-planetarium.jpg','/images/day3-planetarium2.jpg']
     }
   ];
 
