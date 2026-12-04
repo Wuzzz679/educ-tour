@@ -4,14 +4,14 @@ export default function TourMap() {
   const [activePin, setActivePin] = useState(null);
 
   const locations = [
-    { id: 1, name: "Mactan Airport", day: "Day 1 & 3", top: "45%", left: "85%" },
-    { id: 2, name: "Mariosoft Solutions", day: "Day 1", top: "35%", left: "75%" },
-    { id: 3, name: "SM Seaside (Lunch)", day: "Day 1", top: "65%", left: "55%" },
-    { id: 4, name: "Cubeworks Tech", day: "Day 1 & 2", top: "40%", left: "50%" },
-    { id: 5, name: "Bai Hotel", day: "Hotel", top: "42%", left: "60%" },
-    { id: 6, name: "Mata Technologies", day: "Day 2", top: "30%", left: "55%" },
-    { id: 7, name: "Anjo World Theme Park", day: "Day 2", top: "80%", left: "40%" },
-    { id: 8, name: "Sansan Global Dev", day: "Day 3", top: "25%", left: "45%" },
+    { id: 1, name: "Mactan Airport", day: "Day 1 & 3", top: "46%", left: "64%" },
+    { id: 2, name: "Mariosoft Solutions", day: "Day 1", top: "38%", left: "62%" },
+    { id: 3, name: "SM Seaside (Lunch)", day: "Day 1", top: "52%", left: "48%" },
+    { id: 4, name: "Cubeworks Tech", day: "Day 1 & 2", top: "46%", left: "50%" },
+    { id: 5, name: "Bai Hotel", day: "Hotel", top: "50%", left: "58%" },
+    { id: 6, name: "Mata Technologies", day: "Day 2", top: "41%", left: "56%" },
+    { id: 7, name: "Anjo World Theme Park", day: "Day 2", top: "65%", left: "45%" },
+    { id: 8, name: "Sansan Global Dev", day: "Day 3", top: "32%", left: "58%" },
   ];
 
   return (
@@ -22,7 +22,8 @@ export default function TourMap() {
       </div>
 
       <div className="map-container">
-        <div className="map-grid"></div>
+        {/* The actual Cebu Map Image */}
+        <div className="map-image-bg"></div>
         
         {locations.map((loc) => (
           <div

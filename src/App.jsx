@@ -1,18 +1,48 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Gallery from './components/Gallery';
 import JournalEntry from './components/JournalEntry';
 import Modal from './components/Modal';
 import Home from './components/Home'; 
-import TourMap from './components/TourMap'; // Imported the Map
+import TourMap from './components/TourMap'; 
 import './App.css';
 
+// --- CINEMATIC SCROLL REVEAL COMPONENT ---
+function ScrollReveal({ children }) {
+  const domRef = useRef();
+  const [isVisible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 }); // Triggers when 10% of the section is visible
+
+    const currentRef = domRef.current;
+    if (currentRef) observer.observe(currentRef);
+
+    return () => {
+      if (currentRef) observer.unobserve(currentRef);
+    };
+  }, []);
+
+  return (
+    <div ref={domRef} className={`cinematic-reveal ${isVisible ? 'is-visible' : ''}`}>
+      {children}
+    </div>
+  );
+}
+
 function App() {
-  const [currentView, setCurrentView] = useState('home'); 
   const [selectedImg, setSelectedImg] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const certificates = ['/images/cert1.jpg', '/images/cert2.jpg'];
   
+  // YOUR EXACT DATA AND IMAGE NAMES
   const tourData = [
     {
       id: "day1",
@@ -49,93 +79,72 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navigateTo = (view) => {
-    setCurrentView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   };
-
-  const activeDayData = tourData.find(d => d.id === currentView);
 
   return (
     <div className="app-container">
-      {/* Navbar / Tabs */}
+      {/* Navbar / Tabs acting as Anchor Links */}
       <nav className="navbar">
         <h1>My Cebu Tour</h1>
         <div className="nav-links">
-          <button className={currentView === 'home' ? 'active-nav' : ''} onClick={() => navigateTo('home')}>Home</button>
-          <button className={currentView === 'map' ? 'active-nav' : ''} onClick={() => navigateTo('map')}>Map</button>
-          <button className={currentView === 'certificates' ? 'active-nav' : ''} onClick={() => navigateTo('certificates')}>Certificates</button>
-          <button className={currentView === 'day1' ? 'active-nav' : ''} onClick={() => navigateTo('day1')}>Day 1</button>
-          <button className={currentView === 'day2' ? 'active-nav' : ''} onClick={() => navigateTo('day2')}>Day 2</button>
-          <button className={currentView === 'day3' ? 'active-nav' : ''} onClick={() => navigateTo('day3')}>Day 3</button>
+          <a href="#home">Home</a>
+          <a href="#map">Map</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#day1">Day 1</a>
+          <a href="#day2">Day 2</a>
+          <a href="#day3">Day 3</a>
         </div>
       </nav>
 
-      {/* Main Content Area */}
-      <main key={currentView} className="page-transition">
+      {/* Main Content Area - Everything is stacked with Cinematic Reveal */}
+      <main>
         
-        {/* HOME PAGE */}
-        {currentView === 'home' && (
-          <Home onEnter={() => navigateTo('map')} />
-        )}
+        <div id="home" className="scroll-section">
+          <ScrollReveal>
+            <Home onEnter={() => scrollToSection('map')} />
+          </ScrollReveal>
+        </div>
 
-        {/* INTERACTIVE MAP PAGE */}
-        {currentView === 'map' && (
-          <section className="section-card">
-            <TourMap />
-            <div className="page-navigation">
-               <button className="prev-btn" onClick={() => navigateTo('home')}>← Back to Home</button>
-               <button className="next-btn" onClick={() => navigateTo('certificates')}>View Certificates →</button>
-            </div>
-          </section>
-        )}
+        <div id="map" className="scroll-section">
+          <ScrollReveal>
+            <section className="section-card">
+              <TourMap />
+            </section>
+          </ScrollReveal>
+        </div>
 
-        {/* CERTIFICATES PAGE */}
-        {currentView === 'certificates' && (
-          <section className="section-card">
-            <h2>📜 Tour Certificates</h2>
-            <p>Click on any certificate to view it full size.</p>
-            <Gallery images={certificates} onImageClick={setSelectedImg} />
-            
-            <div className="page-navigation">
-               <button className="prev-btn" onClick={() => navigateTo('map')}>← Back to Map</button>
-               <button className="next-btn" onClick={() => navigateTo('day1')}>Proceed to Day 1 →</button>
-            </div>
-          </section>
-        )}
+        <div id="certificates" className="scroll-section">
+          <ScrollReveal>
+            <section className="section-card">
+              <h2>📜 Tour Certificates</h2>
+              <p>Click on any certificate to view it full size.</p>
+              <Gallery images={certificates} onImageClick={setSelectedImg} />
+            </section>
+          </ScrollReveal>
+        </div>
 
-        {/* DAY PAGES */}
-        {activeDayData && (
-          <section className="section-card">
-            <h2>📖 {activeDayData.day}: {activeDayData.title}</h2>
-            <JournalEntry 
-              title={activeDayData.title}
-              companies={activeDayData.companies}
-              extraInfo={activeDayData.extraInfo}
-              journalText={activeDayData.journalText}
-              photos={activeDayData.photos}
-              onImageClick={setSelectedImg}
-            />
-
-            <div className="page-navigation">
-              {currentView !== 'day1' ? (
-                <button className="prev-btn" onClick={() => navigateTo(currentView === 'day2' ? 'day1' : 'day2')}>
-                  ← Previous Day
-                </button>
-              ) : (
-                <button className="prev-btn" onClick={() => navigateTo('certificates')}>
-                  ← Back to Certificates
-                </button>
-              )}
-
-              {currentView !== 'day3' && (
-                <button className="next-btn" onClick={() => navigateTo(currentView === 'day1' ? 'day2' : 'day3')}>
-                  Next Day →
-                </button>
-              )}
-            </div>
-          </section>
-        )}
+        {tourData.map((data) => (
+          <div key={data.id} id={data.id} className="scroll-section">
+            <ScrollReveal>
+              <section className="section-card">
+                <h2>📖 {data.day}: {data.title}</h2>
+                <JournalEntry 
+                  title={data.title}
+                  companies={data.companies}
+                  extraInfo={data.extraInfo}
+                  journalText={data.journalText}
+                  photos={data.photos}
+                  onImageClick={setSelectedImg}
+                />
+              </section>
+            </ScrollReveal>
+          </div>
+        ))}
 
       </main>
 

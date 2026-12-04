@@ -502,7 +502,7 @@ header h2 {
 }
 
 /* =========================================
-   9. INTERACTIVE TOUR MAP (NEW)
+   9. INTERACTIVE TOUR MAP
    ========================================= */
 .map-wrapper {
   display: flex;
@@ -525,24 +525,24 @@ header h2 {
 .map-container {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 600px; 
   background-color: #0f172a;
   border: 1px solid #334155;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5);
 }
 
-.map-grid {
+.map-image-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: 
-    linear-gradient(rgba(51, 65, 85, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(51, 65, 85, 0.3) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('/images/cebu-map.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 1;
 }
 
@@ -550,12 +550,13 @@ header h2 {
   position: absolute;
   bottom: 20px;
   right: 20px;
-  color: rgba(6, 182, 212, 0.2);
+  color: rgba(6, 182, 212, 0.4);
   font-size: 3rem;
   font-weight: 900;
   letter-spacing: 5px;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
 }
 
 .map-pin {
@@ -566,25 +567,25 @@ header h2 {
 }
 
 .pin-dot {
-  width: 16px;
-  height: 16px;
-  background-color: #334155;
-  border: 2px solid #06b6d4;
+  width: 18px;
+  height: 18px;
+  background-color: #0f172a;
+  border: 3px solid #06b6d4;
   border-radius: 50%;
   transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
 }
 
 .map-pin:hover .pin-dot,
 .pin-dot.active {
   background-color: #06b6d4;
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.8), 0 0 40px rgba(6, 182, 212, 0.4);
-  transform: scale(1.3);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 1), 0 0 40px rgba(6, 182, 212, 0.6);
+  transform: scale(1.4);
 }
 
 .pin-tooltip {
   position: absolute;
-  bottom: 25px;
+  bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   background: #1e293b;
@@ -599,7 +600,8 @@ header h2 {
   visibility: hidden;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  z-index: 20;
 }
 
 .pin-tooltip.show {
@@ -610,7 +612,7 @@ header h2 {
 
 .pin-tooltip strong {
   color: #f8fafc;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .pin-tooltip span {
@@ -621,11 +623,267 @@ header h2 {
   margin-top: 4px;
 }
 
+.map-pin:nth-child(1) .pin-tooltip,
+.map-pin:nth-child(2) .pin-tooltip {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(10px);
+}
+
+.map-pin:nth-child(1):hover .pin-tooltip,
+.map-pin:nth-child(2):hover .pin-tooltip {
+  transform: translateX(0) translateY(0);
+}
+
 @media (max-width: 600px) {
   .map-container {
-    height: 300px;
+    height: 400px;
   }
   .map-label {
     font-size: 2rem;
+  }
+}
+/* =========================================
+   10. NEW INTERACTIVE ELEMENTS
+   ========================================= */
+
+/* --- Typewriter Cursor --- */
+.cursor {
+  color: #06b6d4;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --- Read Aloud Button --- */
+.journal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+
+.speak-btn {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid #06b6d4;
+  color: #06b6d4;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.speak-btn:hover {
+  background: #06b6d4;
+  color: #0f172a;
+}
+
+.speak-btn.speaking {
+  background: #ef4444; /* Red for stop */
+  border-color: #ef4444;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* --- Map 2-Column Layout --- */
+.map-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .map-layout {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .map-outer-container {
+    flex: 2;
+    margin-bottom: 0 !important; /* Override old margin */
+  }
+  .map-itinerary {
+    flex: 1;
+  }
+}
+
+/* --- Map Sidebar Itinerary --- */
+.map-itinerary {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-itinerary h3 {
+  color: #06b6d4;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+
+.map-itinerary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.itinerary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.itinerary-item:hover,
+.itinerary-item.active-item {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: #06b6d4;
+  transform: translateX(5px);
+}
+
+.itinerary-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #334155;
+  border: 2px solid #64748b;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.itinerary-item:hover .itinerary-dot,
+.itinerary-item.active-item .itinerary-dot {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  box-shadow: 0 0 10px #06b6d4;
+}
+
+.itinerary-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.itinerary-text strong {
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.itinerary-text span {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+/* =========================================
+   11. SINGLE PAGE SCROLLING STYLES
+   ========================================= */
+
+/* Creates spacing between sections */
+.scroll-section {
+  padding-top: 80px; /* Offset for the sticky navbar */
+  margin-bottom: 2rem;
+}
+
+/* Change Navbar links to look like clickable text */
+.nav-links a {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.05);
+}
+/* =========================================
+   12. CINEMATIC ANIMATIONS & INTERACTIONS
+   ========================================= */
+
+/* --- Scroll Reveal Effect --- */
+.cinematic-reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.cinematic-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- 3D Interactive Image Tilt --- */
+.tilt-card {
+  transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  /* Glowing Cyan border effect */
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6), inset 0 0 10px rgba(6, 182, 212, 0.3);
+  border-color: #06b6d4;
+}
+
+/* Ensure the image doesn't break the 3D effect */
+.tilt-card img {
+  transform: translateZ(20px); /* Pops the image slightly out */
+}
+
+/* Overlay stays flat on top */
+.tilt-card .image-overlay {
+  transform: translateZ(30px);
+}
+
+/* --- Cinematic Modal --- */
+.cinematic-modal {
+  backdrop-filter: blur(15px);
+  background: rgba(15, 23, 42, 0.8); /* Deep dark blue instead of black */
+}
+
+.cinematic-zoom {
+  animation: cinematicZoom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 0 50px rgba(6, 182, 212, 0.2);
+}
+
+@keyframes cinematicZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
